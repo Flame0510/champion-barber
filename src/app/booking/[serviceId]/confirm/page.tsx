@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, Suspense } from "react";
+import { useState, Suspense } from "react";
 import { useRouter, useSearchParams, useParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -87,19 +87,9 @@ function ConfirmForm() {
             exit={{ y: -100, opacity: 0 }}
             className="fixed top-8 left-0 right-0 z-50 flex justify-center px-4 pointer-events-none"
           >
-            <div className="bg-green-500 text-white px-6 py-4 rounded-2xl shadow-2xl shadow-green-500/20 flex items-center gap-3 border border-green-400/20 pointer-events-auto">
-              <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center">
-                <motion.span
-                  initial={{ scale: 0 }}
-                  animate={{ scale: 1 }}
-                  transition={{ delay: 0.2, type: "spring" }}
-                >
-                  ✅
-                </motion.span>
-              </div>
-              <p className="font-bold">
-                Prenotazione confermata! Ti abbiamo inviato un&apos;email di riepilogo.
-              </p>
+            <div className="bg-green-600 text-white px-6 py-4 rounded-sm shadow-xl flex items-center gap-3 border border-green-500/30 pointer-events-auto">
+              <span>✅</span>
+              <p className="font-bold">Prenotazione confermata! Ti abbiamo inviato un&apos;email di riepilogo.</p>
             </div>
           </motion.div>
         )}
@@ -108,46 +98,40 @@ function ConfirmForm() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
         {/* Booking Summary */}
         <div className="lg:col-span-5">
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.95 }}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="glass p-8 rounded-3xl sticky top-24"
+            className="card p-8 rounded-sm sticky top-24"
           >
             <h3 className="font-display font-bold text-2xl text-white mb-6">IL TUO RIEPILOGO</h3>
-            
+
             <div className="space-y-6">
               <div className="flex gap-4">
-                <div className="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center shrink-0">
-                  <Scissors className="w-6 h-6 text-primary" />
-                </div>
+                <Scissors className="w-5 h-5 text-primary mt-1 shrink-0" />
                 <div>
-                  <span className="text-muted text-sm block font-medium uppercase tracking-widest">Servizio</span>
+                  <span className="text-white/40 text-xs font-bold uppercase tracking-widest block">Servizio</span>
                   <span className="text-white text-lg font-bold">{service.name}</span>
                 </div>
               </div>
 
               <div className="flex gap-4">
-                <div className="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center shrink-0">
-                  <Calendar className="w-6 h-6 text-primary" />
-                </div>
+                <Calendar className="w-5 h-5 text-primary mt-1 shrink-0" />
                 <div>
-                  <span className="text-muted text-sm block font-medium uppercase tracking-widest">Data</span>
+                  <span className="text-white/40 text-xs font-bold uppercase tracking-widest block">Data</span>
                   <span className="text-white text-lg font-bold capitalize">{format(date, "EEEE d MMMM", { locale: it })}</span>
                 </div>
               </div>
 
               <div className="flex gap-4">
-                <div className="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center shrink-0">
-                  <Clock className="w-6 h-6 text-primary" />
-                </div>
+                <Clock className="w-5 h-5 text-primary mt-1 shrink-0" />
                 <div>
-                  <span className="text-muted text-sm block font-medium uppercase tracking-widest">Orario</span>
+                  <span className="text-white/40 text-xs font-bold uppercase tracking-widest block">Orario</span>
                   <span className="text-white text-lg font-bold">Dalle {startTimeStr} alle {endTimeStr}</span>
                 </div>
               </div>
 
-              <div className="pt-6 border-t border-white/5 flex items-center justify-between">
-                <span className="text-muted font-medium">Prezzo stimato</span>
+              <div className="pt-6 border-t border-white/[0.06] flex items-center justify-between">
+                <span className="text-white/50 font-medium">Prezzo stimato</span>
                 <span className="text-primary text-3xl font-display font-black">€{service.price}</span>
               </div>
             </div>
@@ -157,20 +141,20 @@ function ConfirmForm() {
         {/* Form */}
         <div className="lg:col-span-7">
           <motion.div
-             initial={{ opacity: 0, x: 20 }}
-             animate={{ opacity: 1, x: 0 }}
-             className="glass p-8 rounded-3xl"
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            className="card p-8 rounded-sm"
           >
             <h3 className="font-display font-bold text-2xl text-white mb-8">I TUOI DATI</h3>
-            
+
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
               <div>
-                <label className="text-muted text-sm font-bold uppercase tracking-widest block mb-2">Nome Completo</label>
+                <label className="text-white/40 text-xs font-bold uppercase tracking-widest block mb-2">Nome Completo</label>
                 <div className="relative">
-                  <User className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted" />
-                  <input 
+                  <User className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/30" />
+                  <input
                     {...register("customerName")}
-                    className="w-full h-14 bg-white/5 border border-white/10 rounded-2xl px-12 focus:border-primary outline-none transition-all font-medium"
+                    className="w-full h-14 bg-white/5 border border-white/[0.08] rounded-sm px-12 focus:border-primary outline-none transition-colors font-medium"
                     placeholder="es: Mario Rossi"
                   />
                 </div>
@@ -179,24 +163,24 @@ function ConfirmForm() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <label className="text-muted text-sm font-bold uppercase tracking-widest block mb-2">Email</label>
+                  <label className="text-white/40 text-xs font-bold uppercase tracking-widest block mb-2">Email</label>
                   <div className="relative">
-                    <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted" />
-                    <input 
+                    <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/30" />
+                    <input
                       {...register("customerEmail")}
-                      className="w-full h-14 bg-white/5 border border-white/10 rounded-2xl px-12 focus:border-primary outline-none transition-all font-medium"
+                      className="w-full h-14 bg-white/5 border border-white/[0.08] rounded-sm px-12 focus:border-primary outline-none transition-colors font-medium"
                       placeholder="es: mario@email.it"
                     />
                   </div>
                   {errors.customerEmail && <p className="text-red-400 text-xs mt-2 font-bold">{errors.customerEmail.message}</p>}
                 </div>
                 <div>
-                  <label className="text-muted text-sm font-bold uppercase tracking-widest block mb-2">Telefono</label>
+                  <label className="text-white/40 text-xs font-bold uppercase tracking-widest block mb-2">Telefono</label>
                   <div className="relative">
-                    <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted" />
-                    <input 
+                    <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/30" />
+                    <input
                       {...register("customerPhone")}
-                      className="w-full h-14 bg-white/5 border border-white/10 rounded-2xl px-12 focus:border-primary outline-none transition-all font-medium"
+                      className="w-full h-14 bg-white/5 border border-white/[0.08] rounded-sm px-12 focus:border-primary outline-none transition-colors font-medium"
                       placeholder="es: +39 333..."
                     />
                   </div>
@@ -207,7 +191,7 @@ function ConfirmForm() {
               <div className="pt-8">
                 <button
                   disabled={isSubmitting}
-                  className="w-full h-16 bg-primary hover:bg-primary/90 text-white rounded-3xl flex items-center justify-center gap-3 text-lg font-black transition-all hover:scale-[1.02] active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed group"
+                  className="w-full h-16 bg-primary hover:bg-primary/90 text-white rounded-sm flex items-center justify-center gap-3 text-lg font-black transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {isSubmitting ? (
                     <Loader2 className="w-6 h-6 animate-spin" />
@@ -218,9 +202,9 @@ function ConfirmForm() {
                     </>
                   )}
                 </button>
-                <p className="text-center text-muted text-xs mt-6 px-4">
-                  Pagherai direttamente in barberia dopo il trattamento. 
-                  Potrai cancellare la prenotazione fino a 2 ore prima.
+                <p className="text-center text-white/30 text-xs mt-6 px-4">
+                  Pagherai direttamente in barberia dopo il trattamento.
+                  Potrai cancellare fino a 2 ore prima.
                 </p>
               </div>
             </form>
@@ -239,16 +223,16 @@ export default function BookingConfirmPage() {
       <Navbar />
       <PurpleGlow />
       <main className="pt-32 pb-20 px-4 max-w-7xl mx-auto">
-        <Link 
-          href={`/booking/${serviceId}`} 
-          className="inline-flex items-center gap-2 text-muted hover:text-white transition-colors mb-8"
+        <Link
+          href={`/booking/${serviceId}`}
+          className="inline-flex items-center gap-2 text-white/40 hover:text-white transition-colors mb-8"
         >
           <ChevronLeft className="w-4 h-4" />
           Indietro all&apos;orario
         </Link>
 
         <header className="mb-12">
-          <motion.h1 
+          <motion.h1
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             className="font-display font-black text-4xl md:text-5xl text-white mb-2"

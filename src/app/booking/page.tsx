@@ -3,7 +3,6 @@
 import { mockServices } from "@/data/mock-services";
 import { ServiceCard } from "@/components/booking/ServiceCard";
 import { Navbar } from "@/components/shared/Navbar";
-import { PurpleGlow } from "@/components/shared/PurpleGlow";
 import { motion } from "framer-motion";
 
 export default function BookingPage() {
@@ -12,7 +11,6 @@ export default function BookingPage() {
   return (
     <>
       <Navbar />
-      <PurpleGlow />
       <main className="pt-32 pb-20 px-4 max-w-7xl mx-auto">
         <header className="mb-12">
           <motion.div
@@ -20,11 +18,11 @@ export default function BookingPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <h1 className="font-display font-black text-5xl md:text-6xl text-white mb-4">
-              I NOSTRI SERVIZI
+            <h1 className="font-display font-black text-5xl md:text-6xl text-white mb-4 uppercase">
+              COSA VUOI FARE?
             </h1>
             <p className="text-muted text-lg max-w-2xl font-medium">
-              Scegli il trattamento che preferisci e prenota il tuo slot orario.
+              Scegli il servizio, scegli l'orario. Ci pensiamo noi al resto.
             </p>
           </motion.div>
         </header>

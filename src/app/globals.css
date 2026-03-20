@@ -10,13 +10,14 @@ body {
   color: var(--foreground);
 }
 
-.glass {
-  background: rgba(30, 30, 33, 0.7);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(139, 92, 246, 0.2);
+/* Solid card — niente vetro, niente blur */
+.card {
+  background: #141416;
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.glow-purple {
-  box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
+/* Legacy alias — rimosso backdrop-filter e viola */
+.glass {
+  background: #141416;
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }

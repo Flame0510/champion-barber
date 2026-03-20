@@ -22,7 +22,7 @@ export const CalendarPicker = ({ onDateSelect, selectedDate }: CalendarPickerPro
   };
 
   return (
-    <div className="flex gap-4 overflow-x-auto pb-6 -mx-4 px-4 no-scrollbar">
+    <div className="flex gap-3 overflow-x-auto pb-6 -mx-4 px-4 no-scrollbar">
       {next14Days.map((date) => {
         const formatted = format(date, "yyyy-MM-dd");
         const isSelected = activeDate === formatted;
@@ -31,13 +31,13 @@ export const CalendarPicker = ({ onDateSelect, selectedDate }: CalendarPickerPro
         return (
           <motion.button
             key={formatted}
-            whileTap={{ scale: 0.95 }}
+            whileTap={{ scale: 0.97 }}
             onClick={() => handleSelect(date)}
             className={cn(
-              "flex flex-col items-center justify-center min-w-[80px] h-[100px] rounded-2xl transition-all border",
-              isSelected 
-                ? "bg-primary border-primary text-white shadow-lg shadow-primary/30" 
-                : "glass border-white/5 text-muted hover:border-primary/40"
+              "flex flex-col items-center justify-center min-w-[76px] h-[96px] rounded-sm transition-all border",
+              isSelected
+                ? "bg-primary border-primary text-white"
+                : "bg-white/5 border-white/[0.06] text-white/50 hover:border-white/20 hover:text-white"
             )}
           >
             <span className="text-xs font-bold uppercase mb-1">
