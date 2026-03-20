@@ -28,14 +28,16 @@ export default function AdminBookingsPage() {
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("all");
-  const [mounted, setMounted] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    setBookings(getBookings());
-    setMounted(true);
+    // Simula caricamento realistico
+    const timer = setTimeout(() => {
+      setBookings(getBookings());
+      setLoading(false);
+    }, 800);
+    return () => clearTimeout(timer);
   }, []);
-
-  if (!mounted) return null;
 
   const filteredBookings = bookings
     .filter(b => {
@@ -101,7 +103,36 @@ export default function AdminBookingsPage() {
             </thead>
             <tbody className="divide-y divide-white/5">
               <AnimatePresence mode="popLayout">
-                {filteredBookings.length > 0 ? (
+                {loading ? (
+                  Array.from({ length: 5 }).map((_, i) => (
+                    <tr key={`skeleton-${i}`} className="border-b border-white/5 animate-pulse">
+                      <td className="p-8">
+                        <div className="flex items-center gap-4">
+                          <div className="w-10 h-10 bg-purple-900/30 rounded-xl" />
+                          <div className="space-y-2">
+                            <div className="h-4 w-32 bg-purple-900/30 rounded" />
+                            <div className="h-3 w-24 bg-purple-900/20 rounded" />
+                          </div>
+                        </div>
+                      </td>
+                      <td className="p-8">
+                        <div className="space-y-2">
+                          <div className="h-4 w-20 bg-purple-900/30 rounded" />
+                          <div className="h-3 w-16 bg-purple-900/20 rounded" />
+                        </div>
+                      </td>
+                      <td className="p-8">
+                        <div className="h-4 w-28 bg-purple-900/30 rounded" />
+                      </td>
+                      <td className="p-8">
+                        <div className="h-6 w-20 bg-purple-900/30 rounded-full" />
+                      </td>
+                      <td className="p-8 text-right">
+                        <div className="h-10 w-10 bg-purple-900/30 rounded-2xl ml-auto" />
+                      </td>
+                    </tr>
+                  ))
+                ) : filteredBookings.length > 0 ? (
                   filteredBookings.map((booking, i) => {
                     const service = mockServices.find(s => s.id === booking.serviceId);
                     return (

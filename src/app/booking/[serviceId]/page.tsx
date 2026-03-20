@@ -40,7 +40,7 @@ export default function SlotSelectionPage() {
       );
       setSlots(availableSlots);
       setLoading(false);
-    }, 400);
+    }, 800);
 
     return () => clearTimeout(timer);
   }, [selectedDate, service]);

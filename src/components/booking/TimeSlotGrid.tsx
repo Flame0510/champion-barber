@@ -17,7 +17,12 @@ export const TimeSlotGrid = ({ slots, onSlotSelect, selectedSlotId, loading }: T
     return (
       <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
         {Array.from({ length: 12 }).map((_, i) => (
-          <div key={i} className="h-[60px] bg-white/5 animate-pulse rounded-2xl border border-white/5" />
+          <div 
+            key={i} 
+            className="h-[60px] rounded-2xl border border-white/5 relative overflow-hidden bg-purple-900/30 animate-pulse"
+          >
+            <div className="absolute inset-0 bg-gradient-to-r from-purple-900/30 via-purple-600/20 to-purple-900/30" />
+          </div>
         ))}
       </div>
     );
